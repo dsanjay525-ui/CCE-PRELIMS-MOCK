@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a35"><title>CCE Group A & B – Prelims Mock Battle 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0b1020;--panel:#141d34;--panel2:#1a2743;--text:#f3f6ff;--muted:#aab6d0;--line:#2b3a5c;--cyan:#55d6e8;--gold:#ffd166;--green:#55d69e;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#1a2d52 0,transparent 36%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:auto;padding:22px 16px 60px}.hero{padding:26px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(130deg,#1c3156,#111a30 70%);box-shadow:0 18px 60px #0005}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(26px,5vw,42px);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);margin:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid #456080;border-radius:99px;padding:7px 12px;color:#dbe9ff;font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
+h2{font-size:20px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px;color:#dce8ff}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1528;color:white;font:inherit}
+button{border:0;border-radius:11px;padding:12px 16px;background:var(--cyan);color:#061522;font-weight:800;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:#2a3a5c;color:#edf4ff}button.danger{background:#552b3b;color:#ffe5ea}button:disabled{opacity:.5}
+.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}.status{padding:10px;border-radius:10px;background:#0c162a;color:var(--muted);margin-top:10px}
+.subject{border:1px solid var(--line);background:#101a30;border-radius:14px;padding:14px;margin:10px 0}.subject-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.weight{font-size:12px;color:var(--gold)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.metric{background:var(--panel2);border-radius:13px;padding:13px}.metric strong{display:block;font-size:24px;color:var(--cyan)}.metric span{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}.tablewrap{overflow:auto}
+.bar{height:8px;background:#263553;border-radius:20px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green))}
+footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
+a{color:var(--cyan)}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body><main>
+<header class="hero">
+<div class="kicker">GSSSB • CLASS III • GROUP A + GROUP B</div>
+<h1>PRELIMS MOCK<br><span style="color:var(--cyan)">BATTLE 2027</span> 🏆</h1>
+<p>Two learners. One shared scoreboard. Daily practice, honest analysis and steady improvement.</p>
+<div class="pills"><span class="pill">150 Marks</span><span class="pill">Prelims Only</span><span class="pill">+1 / −0.25 / 0</span><span class="pill">Live shared records</span></div>
+</header>
+
+<section id="setup" class="card">
+<h2>🔐 Connect your shared workspace</h2>
+<p class="small">One-time setup: paste the Supabase Project URL and anon/publishable key supplied by your project owner. Both friends must use the same project.</p>
+<div class="row"><div><label>Supabase Project URL</label><input id="sburl" placeholder="https://xxxx.supabase.co"></div><div><label>Supabase anon / publishable key</label><input id="sbkey" placeholder="eyJ..."></div></div>
+<button id="connect">Connect</button><div id="setupmsg" class="status">Not connected yet.</div>
+</section>
+
+<section id="auth" class="card hidden">
+<h2>👤 Login / Create account</h2>
+<div class="row"><div><label>Email</label><input id="email" type="email" autocomplete="email"></div><div><label>Password</label><input id="password" type="password" autocomplete="current-password"></div></div>
+<div class="row"><button id="signup">Create account</button><button id="login" class="secondary">Login</button><button id="logout" class="danger hidden">Logout</button></div>
+<div id="authmsg" class="status">Create your account, then log in. Your friend does the same using this same website.</div>
+</section>
+
+<div id="app" class="hidden">
+<section class="card">
+<div class="topline"><div><h2>📊 Your Mock Dashboard</h2><div class="small" id="who"></div></div><button id="refresh" class="secondary">Refresh results</button></div>
+<div class="metrics" id="summary"></div>
+</section>
+
+<section class="card">
+<h2>✍️ Add mock test result</h2>
+<div class="row"><div><label>Mock test name / number</label><input id="mockname" placeholder="e.g. Mock Test 01"></div><div><label>Test date</label><input id="mockdate" type="date"></div><div><label>Time taken (minutes)</label><input id="minutes" type="number" min="0" placeholder="120"></div></div>
+<div id="subjects"></div>
+<div class="row"><div><label>Notes / weak topics (optional)</label><input id="notes" placeholder="e.g. Percentage, coding-decoding"></div><div><label>Marking scheme</label><select id="negative"><option value="0.25">+1 correct, −0.25 wrong, 0 unattempted</option><option value="0">+1 correct, 0 wrong, 0 unattempted</option><option value="0.33">+1 correct, −0.33 wrong, 0 unattempted</option></select></div></div>
+<button id="save">Save mock result</button><div id="savemsg" class="status">Enter correct, wrong and unattempted counts for all five subjects.</div>
+</section>
+
+<section class="card">
+<h2>⚔️ Live leaderboard & comparison</h2><div class="tablewrap"><table><thead><tr><th>Candidate</th><th>Mocks</th><th>Average</th><th>Best</th><th>Latest</th><th>Accuracy</th></tr></thead><tbody id="leader"></tbody></table></div>
+</section>
+
+<section class="card">
+<h2>📈 Subject-wise performance</h2><div id="subjectanalysis"></div>
+</section>
+
+<section class="card">
+<h2>🗓️ Mock history</h2><div class="row"><div><label>Period</label><select id="period"><option value="all">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div><div><label>Candidate</label><select id="personfilter"><option value="all">Both candidates</option></select></div></div>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>Candidate</th><th>Mock</th><th>Score / 150</th><th>Accuracy</th><th>Time</th><th>Notes</th></tr></thead><tbody id="history"></tbody></table></div>
+<button id="csv" class="secondary">Download CSV report</button>
+</section>
+</div>
+<footer>CCE Group A & B Combined Competitive Examination • Prelims tracker • Shared workspace</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const subjects=[["English",15],["Gujarati",15],["General Awareness & Current Affairs",30],["Quantitative Aptitude",30],["Reasoning",60]];
+const $=id=>document.getElementById(id);let sb=null,user=null,records=[];
+function renderSubjects(){ $("subjects").innerHTML=subjects.map(([n,m],i)=>`<div class="subject"><div class="subject-head"><h3>${n}</h3><span class="weight">${m} marks</span></div><div class="row">${["correct","wrong","unattempted"].map(k=>`<div><label>${k[0].toUpperCase()+k.slice(1)}</label><input type="number" min="0" value="0" id="s${i}_${k}"></div>`).join("")}</div></div>`).join("");}
+renderSubjects();
+function msg(id,t){$(id).textContent=t}
+$("connect").onclick=()=>{const u=$("sburl").value.trim(),k=$("sbkey").value.trim();if(!u||!k)return msg("setupmsg","Please enter both values.");try{sb=window.supabase.createClient(u,k);localStorage.setItem("cce_url",u);localStorage.setItem("cce_key",k);$("auth").classList.remove("hidden");msg("setupmsg","Connected. Now create an account or log in.");checkSession();}catch(e){msg("setupmsg",e.message)}};
+$("sburl").value=localStorage.getItem("cce_url")||"";$("sbkey").value=localStorage.getItem("cce_key")||"";
+if($("sburl").value&&$("sbkey").value){try{sb=window.supabase.createClient($("sburl").value,$("sbkey").value);$("auth").classList.remove("hidden");}catch(e){}}
+$("signup").onclick=async()=>{if(!sb)return msg("authmsg","Connect first.");let {error}=await sb.auth.signUp({email:$("email").value,password:$("password").value});msg("authmsg",error?error.message:"Account created. If email confirmation is enabled, confirm your email, then log in.")};
+$("login").onclick=async()=>{if(!sb)return msg("authmsg","Connect first.");let {data,error}=await sb.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)msg("authmsg",error.message);else{user=data.user;await load()}};
+$("logout").onclick=async()=>{await sb.auth.signOut();user=null;$("app").classList.add("hidden");$("logout").classList.add("hidden");msg("authmsg","Logged out.")};
+async function checkSession(){if(!sb)return;let {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await load()}}
+async function load(){ $("app").classList.remove("hidden");$("logout").classList.remove("hidden");$("who").textContent="Logged in as "+user.email+" • All signed-in users in this project share the scoreboard.";await fetchRecords();}
+async function fetchRecords(){let {data,error}=await sb.from("mock_results").select("*").order("mock_date",{ascending:false});if(error){msg("savemsg","Database error: "+error.message);return}records=data||[];draw();}
+function score(r){return subjects.reduce((a,_,i)=>a+(+r.subjects[i].correct)-(+r.subjects[i].wrong)*(+r.negative),0)}
+function totalAcc(r){let c=0,w=0; r.subjects.forEach(s=>{c+=+s.correct;w+=+s.wrong});return c+w?100*c/(c+w):0}
+function draw(){const people=[...new Set(records.map(r=>r.display_name||r.email||"Candidate"))];let stats=people.map(p=>{let a=records.filter(r=>(r.display_name||r.email||"Candidate")===p),scores=a.map(score);return {p,a,avg:scores.reduce((x,y)=>x+y,0)/(scores.length||1),best:Math.max(0,...scores),latest:a[0]?score(a[0]):0,acc:a.reduce((x,r)=>x+totalAcc(r),0)/(a.length||1)}}).sort((a,b)=>b.avg-a.avg);
+$("summary").innerHTML=[["Your mocks",records.filter(r=>r.user_id===user.id).length],["Your average",(()=>{let a=records.filter(r=>r.user_id===user.id);return a.length?(a.reduce((x,r)=>x+score(r),0)/a.length).toFixed(2):"—"})()],["Your best",(()=>{let a=records.filter(r=>r.user_id===user.id);return a.length?Math.max(...a.map(score)).toFixed(2):"—"})()],["Total shared mocks",records.length]].map(x=>`<div class="metric"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join("");
+$("leader").innerHTML=stats.map(s=>`<tr><td>${esc(s.p)}</td><td>${s.a.length}</td><td>${s.avg.toFixed(2)}</td><td>${s.best.toFixed(2)}</td><td>${s.latest.toFixed(2)}</td><td>${s.acc.toFixed(1)}%</td></tr>`).join("")||"<tr><td colspan=6>No mock results yet.</td></tr>";
+$("personfilter").innerHTML='<option value="all">Both candidates</option>'+people.map(p=>`<option>${esc(p)}</option>`).join("");
+let totals=subjects.map(([n,m],i)=>{let c=0,w=0,u=0;records.forEach(r=>{c+=+r.subjects[i].correct;w+=+r.subjects[i].wrong;u+=+r.subjects[i].unattempted});let net=c-w*.25;return {n,m,c,w,u,net}});$("subjectanalysis").innerHTML=totals.map(t=>`<div class="subject"><div class="subject-head"><h3>${t.n}</h3><span class="weight">${t.c} correct • ${t.w} wrong • ${t.u} unattempted</span></div><div class="bar"><i style="width:${Math.min(100,Math.max(0,t.c/(t.c+t.w+t.u||1)*100))}%"></i></div><div class="small">Correct rate: ${(100*t.c/(t.c+t.w||1)).toFixed(1)}% • Aggregate net marks (approx.): ${t.net.toFixed(2)}</div></div>`).join("");
+drawHistory();}
+function drawHistory(){let a=records.slice(),p=$("period").value,who=$("personfilter").value;if(p!=="all"){let d=new Date();d.setDate(d.getDate()-Number(p));a=a.filter(r=>new Date(r.mock_date)>=d)}if(who!=="all")a=a.filter(r=>(r.display_name||r.email||"Candidate")===who);$("history").innerHTML=a.map(r=>`<tr><td>${r.mock_date}</td><td>${esc(r.display_name||r.email||"Candidate")}</td><td>${esc(r.mock_name)}</td><td>${score(r).toFixed(2)}</td><td>${totalAcc(r).toFixed(1)}%</td><td>${r.minutes||"—"}</td><td>${esc(r.notes||"")}</td></tr>`).join("")||"<tr><td colspan=7>No results for this filter.</td></tr>";}
+$("period").onchange=drawHistory;$("personfilter").onchange=drawHistory;$("refresh").onclick=fetchRecords;
+$("save").onclick=async()=>{if(!user)return msg("savemsg","Please log in.");let ss=subjects.map((_,i)=>({correct:+$(`s${i}_correct`).value||0,wrong:+$(`s${i}_wrong`).value||0,unattempted:+$(`s${i}_unattempted`).value||0}));let invalid=ss.some((s,i)=>s.correct+s.wrong+s.unattempted!==subjects[i][1]);if(invalid)return msg("savemsg","Check counts: each subject total must equal its marks (15, 15, 30, 30, 60).");let row={user_id:user.id,email:user.email,display_name:user.email.split("@")[0],mock_name:$("mockname").value.trim()||"Mock Test",mock_date:$("mockdate").value||new Date().toISOString().slice(0,10),minutes:+$("minutes").value||null,notes:$("notes").value.trim(),negative:+$("negative").value,subjects:ss};let {error}=await sb.from("mock_results").insert(row);if(error)msg("savemsg",error.message);else{msg("savemsg","Saved and shared with your friend!");$("mockname").value="";$("notes").value="";await fetchRecords()}};
+$("csv").onclick=()=>{let rows=[["Date","Candidate","Mock","Score","Accuracy","Minutes","Notes"],...records.map(r=>[r.mock_date,r.display_name||r.email,r.mock_name,score(r).toFixed(2),totalAcc(r).toFixed(1),r.minutes||"",r.notes||""])];let csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="CCE_Mock_Report.csv";a.click();};
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("mockdate").value=new Date().toISOString().slice(0,10);
+</script></body></html>

@@ -1,0 +1,8 @@
+{
+  "name": "CCE Prelims Mock Battle 2027",
+  "short_name": "CCE Mock Battle",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#101a35"
+}
